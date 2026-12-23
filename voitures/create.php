@@ -46,11 +46,11 @@
                             </select>
                         </div><div>
                             <label for="voiture-prix-mad">Prix par jour (MAD) :</label>
-                            <input type="number" name="voiture-prix-mad" placeholder="800" required>
+                            <input type="number" name="voiture-prix-mad" min="200" max="800" step="10" placeholder="800" required>
                         </div>
                         <div>
                             <label for="voiture-kilometrage">Kilometrage :</label>
-                            <input type="number" name="voiture-kilometrage" placeholder="10 000" required>
+                            <input type="number" name="voiture-kilometrage" min="0" step="100" placeholder="10 000" required>
                         </div>
                     </div>
                     <hr class="border border-gray-300 my-3">

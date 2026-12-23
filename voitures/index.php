@@ -27,9 +27,10 @@ error_reporting(E_ALL);
                     <h2 class="text-xl font-semibold text-black/80">Gestion des voitures</h2>
                     <p class="text-black/70">Gérez les véhicules de votre agence.</p>
                 </div>
-                <button class="text-white px-2 py-1 border border-amber-950 bg-amber-500 rounded-2xl hover:cursor-pointer focus:shadow-2xl"><i class="fa-solid fa-plus"></i> 
+                <a href="./create.php" class="text-white text-center h-10 shrink-0 px-2 py-1 border border-amber-950 bg-amber-500 rounded-2xl hover:cursor-pointer focus:shadow-2xl">
+                <i class="fa-solid fa-plus"></i> 
                 Ajouter
-                </button>
+                </a>
             </div>
             <?php 
                 $total_vehicules_Qresult = $pdo->query("SELECT count(*) as total_vehicules FROM voitures");
