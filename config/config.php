@@ -24,8 +24,7 @@
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
             ]
         );
-        echo "database connected succesffuly";
+        // echo "database connected succesffuly";
     } catch (PDOException $e) {
         echo "database failed to connect" . $e -> getMessage();
     }
-?>
