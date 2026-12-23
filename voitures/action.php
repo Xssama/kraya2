@@ -70,3 +70,24 @@ if (isset($_POST['add-vehicule'])) {
         }
     }
 ?>
+
+<?php 
+    if (isset($_GET['vehicule_id'])) {
+        $vehicule_id = $_GET['vehicule_id'];
+
+        $delete_vehicule_QE = $pdo->prepare('DELETE FROM voitures
+        WHERE voiture_id=:voiture_id');
+
+        try {
+    
+            $delete_vehicule_QE->execute([
+                'voiture_id' => $vehicule_id
+
+            ]);
+            header('Location: index.php');
+            exit;
+        } catch (PDOException $e) {
+            echo "Erreur: " . $e->getMessage();
+        }
+    }
+?>

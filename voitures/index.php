@@ -72,14 +72,13 @@ error_reporting(E_ALL);
                                 <div class="flex items-center justify-end gap-2 text-sm mt-0.5">
                                     <a href="./edit.php?vehicule_id=<?= $vehicule['voiture_id'] ?>" class="text-green-600 hover:underline font-medium">Modifier</a>
                                     <span class="text-gray-300">|</span>
-                                    <button class="text-red-600 hover:underline font-medium cursor-pointer">Supprimer</button>
+                                    <a href="./action.php?vehicule_id=<?= $vehicule['voiture_id'] ?>" class="text-red-600 hover:underline font-medium cursor-pointer">Supprimer</a>
                                 </div>
                             </div>
                         </div>
                     </li>
                     <?php endwhile ?>
                 </ul>
-
             </section>
         </main>
     </div>
