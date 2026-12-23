@@ -1,5 +1,4 @@
 <?php
-echo "wtf";
 include '../config/config.php';
 if (isset($_POST['add-vehicule'])) {
     $marque = $_POST['voiture-marque'];
@@ -32,3 +31,42 @@ if (isset($_POST['add-vehicule'])) {
     echo "Erreur : " . $e->getMessage();
 }
 }
+?>
+
+<?php 
+    if (isset($_POST['edit-vehicule'])) {
+        $vehicule_id = $_GET['vehicule_id'];
+        $marque = $_POST['voiture-marque'];
+        $modele = $_POST['voiture-modele'];
+        $immatriculation = $_POST['voiture-immatriculation'];
+        $annee = $_POST['voiture-annee'];
+        $couleur = $_POST['voiture-couleur'];
+        $carburant = $_POST['voiture-carburant'];
+        $prix_centimes = $_POST['voiture-prix-mad'] * 100;
+        $kilometrage = $_POST['voiture-kilometrage'];
+
+        $update_vehicule_QE = $pdo->prepare('UPDATE voitures
+        SET immatriculation=:immatriculation, marque=:marque, modele=:modele,annee=:annee, carburant=:carburant,
+        couleur=:couleur, prix_jour_centimes=:prix_centimes, kilometrage=:kilometrage
+        WHERE voiture_id =:vehicule_id');
+        
+        try {
+            $update_vehicule_QE->execute([
+                ':vehicule_id' => $vehicule_id,
+                ':immatriculation' => $immatriculation,
+                ':marque' => $marque,
+                ':modele' => $modele,
+                ':annee' => $annee,
+                ':carburant' => $carburant,
+                ':couleur' => $couleur,
+                ':prix_centimes' => $prix_centimes,
+                ':kilometrage' => $kilometrage
+            ]);
+            
+            header("Location: index.php");
+            exit;
+        } catch (PDOException $e) {
+            echo "erreur: " . $e->getMessage();
+        }
+    }
+?>

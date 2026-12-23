@@ -70,7 +70,7 @@ error_reporting(E_ALL);
                                     <span id="prix-jour-MAD"><?= htmlspecialchars($vehicule['prix_jour_centimes']) / 100 ?></span> DH / Jour
                                 </p>
                                 <div class="flex items-center justify-end gap-2 text-sm mt-0.5">
-                                    <a href="./voitures/edit.php" class="text-green-600 hover:underline font-medium">Modifier</a>
+                                    <a href="./edit.php?vehicule_id=<?= $vehicule['voiture_id'] ?>" class="text-green-600 hover:underline font-medium">Modifier</a>
                                     <span class="text-gray-300">|</span>
                                     <button class="text-red-600 hover:underline font-medium cursor-pointer">Supprimer</button>
                                 </div>
