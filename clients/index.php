@@ -23,7 +23,7 @@ error_reporting(E_ALL);
         <main class="bg-blue-100 flex-1 px-2">
             <div class="flex justify-between py-3">
                 <div>
-                    <h2 class="text-xl font-semibold text-black/80">Gestion des voitures</h2>
+                    <h2 class="text-xl font-semibold text-black/80">Gestion des clients</h2>
                     <p class="text-black/70">Gérez les clients de votre agence.</p>
                 </div>
                 <a href="./create.php" class="text-white text-center h-10 shrink-0 px-2 py-1 border border-amber-950 bg-amber-500 rounded-2xl hover:cursor-pointer focus:shadow-2xl">
