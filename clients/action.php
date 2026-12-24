@@ -68,3 +68,20 @@ if (isset($_POST['edit-client'])) {
 }
 }
 ?>
+
+<?php 
+    if (isset($_GET['client_id'])) {
+        $clientid_to_delete = $_GET['client_id'];
+
+        $delete_client_QE = $pdo->prepare("DELETE FROM clients
+            WHERE client_id=:client_id");
+        try {
+            $delete_client_QE->execute([
+                ':client_id' => $clientid_to_delete,
+            ]);
+            header('Location: index.php');
+        } catch (PDOException $e) {
+            echo "Erreur: " . $e->getMessage();
+        }
+    }
+?>
