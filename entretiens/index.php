@@ -55,7 +55,7 @@
                                 </p>
                                 <p class="text-sm text-gray-500">
                                     <span class="text-black/90 text-base">Date réalisée : </span>
-                                     <?= $entretien['date_realisee'] == NULL ? "pas encore." : htmlspecialchars($entretien['date_realisee']) ?>
+                                     <?= $entretien['date_realisee'] == NULL ? "inconnu." : htmlspecialchars($entretien['date_realisee']) ?>
                                 </p>
                             </div>
                             <div class="text-right">
@@ -63,11 +63,7 @@
                                     <span class="text-black/90 text-base font-normal">Coût : </span>
                                      <?= $entretien['cout_centimes'] / 100 ?>
                                 </p>
-                                <div class="flex items-center justify-end gap-2 text-sm mt-0.5">
-                                    <a href="./edit.php?entretien_id=" class="text-green-600 hover:underline font-medium">Modifier</a>
-                                    <span class="text-gray-300">|</span>
-                                    <a href="./action.php?entretien_id=" class="text-red-600 hover:underline font-medium cursor-pointer">Supprimer</a>
-                                </div>
+                                
                             </div>
                         </div>
                         <p class="<?= $entretien['detail'] == NULL ? "hidden" : "" ?> text-base text-black/80 font-mono border-0 rounded-2xl px-2 py-1 bg-gray-200 mt-2">
