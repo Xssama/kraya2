@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "browser-sync": "^3.0.4",
+    "save-dev": "^0.0.1-security",
+    "tailwindcss": "^4.3.5"
+  }
+}
