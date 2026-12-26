@@ -32,7 +32,7 @@
                 </div>
                 <ul class="divide-y divide-gray-100">
                     <?php 
-                        $reservations_QE = $pdo->query('SELECT CONCAT(v.marque, " ", v.modele) AS voiture, CONCAT(c.nom, " ", c.prenom) AS client, r.creation_date, r.date_debut, r.date_fin, (r.prix_jour_centimes DIV 100) AS prix_jour_mad, (r.caution_centimes DIV 100) AS caution_mad, r.statut, r.note FROM reservations AS r
+                        $reservations_QE = $pdo->query('SELECT r.reservation_id, CONCAT(v.marque, " ", v.modele) AS voiture, CONCAT(c.nom, " ", c.prenom) AS client, r.creation_date, r.date_debut, r.date_fin, (r.prix_jour_centimes DIV 100) AS prix_jour_mad, (r.caution_centimes DIV 100) AS caution_mad, r.statut, r.note FROM reservations AS r
                             LEFT JOIN voitures AS v ON v.voiture_id = r.voiture_id
                             LEFT JOIN clients AS c ON c.client_id = r.client_id');
                         while ($reservation = $reservations_QE->fetch()) :
@@ -74,6 +74,11 @@
                                     <span class="text-black/90 text-base">Caution : </span>
                                     <?= htmlspecialchars($reservation['caution_mad']) ?>
                                 </p>
+                                <div class="flex items-center justify-end gap-2 text-sm mt-0.5">
+                                    <a href="./edit.php?reservation_id=<?= $reservation['reservation_id'] ?>" class="text-green-600 hover:underline font-medium">Modifier</a>
+                                    <span class="text-gray-300">|</span>
+                                    <a href="./action.php?reservation_id=<?= $reservation['reservation_id'] ?>" class="text-red-600 hover:underline font-medium cursor-pointer">Supprimer</a>
+                                </div>
                             </div>
                         </div>
                         <p class="text-base text-black/80 font-mono border-0 rounded-2xl px-2 py-1 bg-gray-200 mt-2 <?= $reservation['note'] == NULL ? "hidden" : ""?>">
