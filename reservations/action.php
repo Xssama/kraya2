@@ -72,3 +72,24 @@ if (isset($_POST['edit-reservation'])) {
 }
 }
 ?>
+
+<?php 
+    if (isset($_GET['reservation_id'])) {
+        $reservation_id = $_GET['reservation_id'];
+
+        $delete_reservation_QE = $pdo->prepare('DELETE FROM reservations
+        WHERE reservation_id=:reservation_id');
+
+        try {
+    
+            $delete_reservation_QE->execute([
+                'reservation_id' => $reservation_id
+
+            ]);
+            header('Location: index.php');
+            exit;
+        } catch (PDOException $e) {
+            echo "Erreur: " . $e->getMessage();
+        }
+    }
+?>
